@@ -1,0 +1,9 @@
+{
+  "name": "multiply-2027-chithirai",
+  "version": "1.0.0",
+  "description": "Multiply 2027 Event Registration Funnel with Razorpay + Google Sheets + Auto Email (Vercel Serverless)",
+  "private": true,
+  "dependencies": {
+    "razorpay": "^2.9.6"
+  }
+}

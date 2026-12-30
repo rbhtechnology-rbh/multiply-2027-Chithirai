@@ -386,6 +386,20 @@
                 </div>
               </div>
 
+              <!-- Anti-spam honeypot field (hidden from real users & assistive tech) -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="new-password"
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                />
+              </div>
+
               <!-- Server Error Alert -->
               <div id="formError" role="alert" class="hidden rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"></div>
 
@@ -1142,14 +1156,16 @@
       const email = document.getElementById("email").value.trim();
       const businessName = document.getElementById("businessName").value.trim();
       const city = document.getElementById("city").value.trim();
+      const websiteEl = document.getElementById("website");
+      const website = websiteEl ? websiteEl.value.trim() : "";
 
       submitBtn.disabled = true;
       submitBtnText.textContent = "Saving Your Details...";
 
       currentLead = { fullName, mobile, email, businessName, city };
 
-      const leadRes = await savePendingLead(currentLead);
-      if (!CONFIG.DEMO_MODE && CONFIG.USE_VERCEL_API && !leadRes.ok) {
+      const leadRes = await savePendingLead({ ...currentLead, website });
+      if (!CONFIG.DEMO_MODE && CONFIG.USE_VERCEL_API && (!leadRes.ok || !leadRes.orderId)) {
         formError.textContent = leadRes.error || "Unable to connect to registration server. Please try again.";
         formError.classList.remove("hidden");
         submitBtn.disabled = false;
